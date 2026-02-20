@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chihuahua pet - Premium Animal Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513', // SaddleBrown
+                        secondary: '#D2B48C', // Tan
+                        accent: '#F5DEB3', // Wheat
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Mukta', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="nav fixed w-full top-0 z-50 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="home.html" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-paw text-3xl text-primary group-hover:scale-110 transition-transform"></i>
+                <span class="text-2xl font-serif font-bold tracking-tight text-stone-900 dark:text-stone-100">Pet<span
+                        class="text-primary">Paradise</span></span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <ul class="flex space-x-8 font-medium text-sm tracking-wide">
+                    <li><a href="home.html" class="text-primary hover:text-primary transition-colors">HOME</a></li>
+                    <li><a href="#about" class="hover:text-primary transition-colors">ABOUT</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">SERVICES</a></li>
+                    <li><a href="#posts" class="hover:text-primary transition-colors">BLOG</a></li>
+                    <li><a href="#footer" class="hover:text-primary transition-colors">CONTACT</a></li>
+                    <li><a href="login.html" class="hover:text-primary transition-colors">LOGIN</a></li>
+                </ul>
+
+                <div class="flex items-center space-x-6 border-l border-stone-200 pl-6 dark:border-stone-700">
+                    <button class="theme hover:text-primary transition-colors focus:outline-none">
+                        <i class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <a href="favorite.html" class="hover:text-red-500 transition-colors">
+                        <i class="fa-regular fa-heart text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Placeholder (Handled by JS) -->
+            <!-- humbergermenue.js will inject logic here if needed, or used existing structure.
+                  Since we rewrote JS to append to nav, we leave this clean. 
+             -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+        class="hero-section relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#fdf8f4] dark:bg-stone-800 transition-colors duration-500">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-secondary/10 dark:bg-stone-700/30 rounded-l-[100px] z-0">
+        </div>
+
+        <div
+            class="container mx-auto px-6 relative z-10 flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+            <!-- Text Content -->
+            <div class="flex-1 text-center lg:text-left">
+                <p class="text-primary font-bold tracking-widest text-sm mb-4 uppercase animate-fade-in-up">Premium Pet
+                    Store</p>
+                <h1
+                    class="text-5xl lg:text-7xl font-serif font-bold mb-6 leading-tight text-stone-900 dark:text-stone-50 animate-fade-in-up delay-100">
+                    Find Your New <br>
+                    <span class="text-primary italic">Best Friend</span>
+                </h1>
+                <p
+                    class="text-stone-600 dark:text-stone-300 text-lg mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed animate-fade-in-up delay-200">
+                    Discover a wide variety of lovable pets and premium supplies. We ensure every animal is healthy,
+                    happy, and ready for a loving home.
+                </p>
+                <div
+                    class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up delay-300">
+                    <button
+                        class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-stone-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        SHOP NOW
+                    </button>
+                    <button
+                        class="bg-white dark:bg-stone-700 text-stone-800 dark:text-stone-100 px-8 py-4 rounded-full font-bold shadow-md hover:bg-stone-100 dark:hover:bg-stone-600 transition-all duration-300 border border-stone-200 dark:border-stone-600">
+                        LEARN MORE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="flex-1 relative animate-fade-in-right">
+                <div class="relative w-full aspect-square max-w-[500px] mx-auto">
+                    <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl transform scale-90"></div>
+                    <!-- Placeholder for dynamic hero image -->
+                    <img class="hero-section__img relative w-full h-full object-cover rounded-3xl shadow-2xl transform hover:scale-105 transition-transform duration-500"
+                        src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1000&auto=format&fit=crop"
+                        alt="Happy Dog">
+
+                    <!-- Floating Badge -->
+                    <div
+                        class="absolute -bottom-6 -right-6 bg-white dark:bg-stone-800 p-6 rounded-2xl shadow-xl animate-bounce-slow">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-green-100 p-3 rounded-full text-green-600">
+                                <i class="fa-solid fa-shield-dog text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-500 font-bold uppercase">Health Guarantee</p>
+                                <p class="text-xl font-bold text-stone-900 dark:text-stone-100">100% Vet Checked</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-white dark:bg-stone-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm">Collections</span>
+                <h2 class="text-4xl font-serif font-bold mt-2 text-stone-900 dark:text-stone-100">Browse by Category
+                </h2>
+                <div class="w-20 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Category Card 1: Dogs -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-category="Dogs">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=600&auto=format&fit=crop"
+                        class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+                        alt="Dogs">
+                    <div
+                        class="absolute bottom-0 left-0 w-full p-6 z-20 translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-2xl font-bold text-white mb-1">Dogs</h3>
+                        <p
+                            class="text-stone-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                            Loyal Companions</p>
+                    </div>
+                </div>
+
+                <!-- Category Card 2: Cats -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-category="Cats">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600&auto=format&fit=crop"
+                        class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+                        alt="Cats">
+                    <div
+                        class="absolute bottom-0 left-0 w-full p-6 z-20 translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-2xl font-bold text-white mb-1">Cats</h3>
+                        <p
+                            class="text-stone-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                            Independent Friends</p>
+                    </div>
+                </div>
+
+                <!-- Category Card 3: Birds -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-category="Birds">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=600&auto=format&fit=crop"
+                        class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+                        alt="Birds">
+                    <div
+                        class="absolute bottom-0 left-0 w-full p-6 z-20 translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-2xl font-bold text-white mb-1">Golden Dog</h3>
+                        <p
+                            class="text-stone-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                            Colorful Singers</p>
+                    </div>
+                </div>
+
+                <!-- Category Card 4: Supplies -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer" data-category="Supplies">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=600&auto=format&fit=crop"
+                        class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+                        alt="Supplies">
+                    <div
+                        class="absolute bottom-0 left-0 w-full p-6 z-20 translate-y-2 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-2xl font-bold text-white mb-1">Supplies</h3>
+                        <p
+                            class="text-stone-200 text-sm opacity-0 group-hover:opacity-100 transition-opacity delay-100">
+                            Everything they need</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arrivals Section (Products Grid) -->
+    <section class="py-20 bg-stone-50 dark:bg-stone-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm">New Friends</span>
+                    <h2 class="text-4xl font-serif font-bold mt-2 text-stone-900 dark:text-stone-100">Latest Arrivals
+                    </h2>
+                </div>
+
+                <!-- Filters -->
+                <ul class="filter bg-white dark:bg-stone-900 p-1 rounded-full shadow-sm flex flex-wrap gap-2">
+                    <li class="filter__item bg-stone-800 text-white px-6 py-2 rounded-full text-sm font-semibold cursor-pointer transition-all hover:bg-primary"
+                        data-category="all">All</li>
+                    <li class="filter__item text-stone-600 dark:text-stone-300 px-6 py-2 rounded-full text-sm font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-700 transition-all"
+                        data-category="Dogs">Dogs</li>
+                    <li class="filter__item text-stone-600 dark:text-stone-300 px-6 py-2 rounded-full text-sm font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-700 transition-all"
+                        data-category="Cats">Cats</li>
+                    <li class="filter__item text-stone-600 dark:text-stone-300 px-6 py-2 rounded-full text-sm font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-700 transition-all"
+                        data-category="Birds">Birds</li>
+                    <li class="filter__item text-stone-600 dark:text-stone-300 px-6 py-2 rounded-full text-sm font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-700 transition-all"
+                        data-category="Supplies">Supplies</li>
+                </ul>
+            </div>
+
+            <!-- Product Grid Container handled by JS -->
+            <div class="products-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="products-grid">
+                <!-- Products injected by JS -->
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="all-products.html"
+                    class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-10 py-3 rounded-full font-bold transition-all duration-300 text-sm tracking-widest uppercase">
+                    View All Pets
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white dark:bg-stone-900" id="about">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary/30 rounded-full z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=1000&auto=format&fit=crop"
+                            class="relative z-10 rounded-2xl shadow-2xl w-full" alt="Vet caring for dog">
+                        <div
+                            class="absolute -bottom-6 -right-6 bg-white dark:bg-stone-800 p-8 rounded-2xl shadow-xl z-20 max-w-xs hidden md:block">
+                            <p class="text-4xl font-serif font-bold text-primary mb-2">15+</p>
+                            <p class="text-stone-500 font-medium">Years of experience finding homes for pets</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm">About Us</span>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold mt-4 mb-6 text-stone-900 dark:text-stone-100">
+                        We care about your new family member</h2>
+                    <p class="text-stone-600 dark:text-stone-300 mb-6 text-lg leading-relaxed">
+                        At Chihuahuapet, we believe every animal deserves a loving home. We partner with responsible
+                        breeders and shelters to bring you healthy, happy pets. We also provide expert advice and
+                        top-quality supplies to ensure you start your journey on the right foot.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-stone-700 dark:text-stone-300 font-medium">Certified health checks for
+                                every pet</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-stone-700 dark:text-stone-300 font-medium">Lifetime support and
+                                advice</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-stone-700 dark:text-stone-300 font-medium">Premium nutrition
+                                partners</span>
+                        </li>
+                    </ul>
+                    <button
+                        class="bg-stone-900 dark:bg-stone-700 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-primary transition-colors">
+                        Learn More About Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-20 bg-primary/5 dark:bg-stone-800">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <div
+                class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-8 shadow-lg">
+                <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <p class="text-2xl md:text-3xl font-serif italic text-stone-700 dark:text-stone-200 mb-8 leading-relaxed">
+                "I found my perfect golden retriever puppy here. The staff was incredibly knowledgeable and supportive
+                throughout the entire process. Max is healthy, happy, and has brought so much joy to our family!"
+            </p>
+            <div>
+                <h4 class="text-xl font-bold text-stone-900 dark:text-stone-100">Sarah Mitchell</h4>
+                <p class="text-primary text-sm font-bold uppercase tracking-wide">Happy Dog Owner</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white pt-20 pb-10" id="footer">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-paw text-3xl text-primary"></i>
+                        <span class="text-2xl font-serif font-bold tracking-tight">Pet<span
+                                class="text-primary">Paradise</span></span>
+                    </a>
+                    <p class="text-stone-400 leading-relaxed mb-6">
+                        Connecting families with their perfect pets since 2010. We are dedicated to the highest
+                        standards of animal welfare and customer service.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Explore</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Our Services</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pet Care Guide</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Help</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>123 Pet Lane, Animal City, AC 12345</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone mt-1 text-primary"></i>
+                            <span>(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope mt-1 text-primary"></i>
+                            <span>hello@Chihuahuapet.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-800 pt-8 text-center text-stone-500 text-sm">
+                <p>&copy; 2026 Chihuahuapet. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/products.js"></script>
+    <script src="../js/humbergermenue.js"></script>
+</body>
+
+</html>

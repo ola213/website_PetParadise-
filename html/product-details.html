@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Details - Chihuahuapet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513', // SaddleBrown
+                        secondary: '#D2B48C', // Tan
+                        accent: '#F5DEB3', // Wheat
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Mukta', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100 transition-colors duration-300 font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav
+        class="nav fixed w-full top-0 z-50 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="home.html" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-paw text-3xl text-primary group-hover:scale-110 transition-transform"></i>
+                <span class="text-2xl font-serif font-bold tracking-tight text-stone-900 dark:text-stone-100">Pet<span
+                        class="text-primary">Paradise</span></span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <ul class="flex space-x-8 font-medium text-sm tracking-wide">
+                    <li><a href="home.html" class="hover:text-primary transition-colors">HOME</a></li>
+                    <li><a href="home.html#about" class="hover:text-primary transition-colors">ABOUT</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">SERVICES</a></li>
+                    <li><a href="home.html#posts" class="hover:text-primary transition-colors">BLOG</a></li>
+                    <li><a href="#footer" class="hover:text-primary transition-colors">CONTACT</a></li>
+                    <li><a href="login.html" class="hover:text-primary transition-colors">LOGIN</a></li>
+                </ul>
+
+                <div class="flex items-center space-x-6 border-l border-stone-200 pl-6 dark:border-stone-700">
+                    <button class="theme hover:text-primary transition-colors focus:outline-none">
+                        <i class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <a href="favorite.html" class="hover:text-red-500 transition-colors">
+                        <i class="fa-regular fa-heart text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Placeholder handled by JS -->
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-stone-100 dark:bg-stone-800 pt-32 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+                <a href="home.html" class="hover:text-primary">Home</a>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+                <a href="all-products.html" class="hover:text-primary">All Pets</a>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+                <span class="text-primary font-bold" id="breadcrumbTitle">...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Content -->
+    <main class="flex-grow py-12 container mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white dark:bg-stone-900 rounded-2xl shadow-sm p-8">
+
+            <!-- Gallery Section -->
+            <div class="product-gallery w-full" id="productGallery">
+                <!-- Injected by JS -->
+                <div class="w-full h-96 bg-stone-200 dark:bg-stone-800 animate-pulse rounded-lg"></div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="product-info w-full" id="productInfo">
+                <!-- Injected by JS -->
+                <div class="h-8 bg-stone-200 dark:bg-stone-800 w-3/4 mb-4 rounded animate-pulse"></div>
+                <div class="h-4 bg-stone-200 dark:bg-stone-800 w-1/2 mb-8 rounded animate-pulse"></div>
+                <div class="h-32 bg-stone-200 dark:bg-stone-800 w-full mb-8 rounded animate-pulse"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white pt-20 pb-10" id="footer">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <a href="home.html" class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-paw text-3xl text-primary"></i>
+                        <span class="text-2xl font-serif font-bold tracking-tight">Pet<span
+                                class="text-primary">Paradise</span></span>
+                    </a>
+                    <p class="text-stone-400 leading-relaxed mb-6">
+                        Connecting families with their perfect pets since 2010. We are dedicated to the highest
+                        standards of animal welfare and customer service.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary hover:text-white transition-all"><i
+                                class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Explore</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li><a href="home.html#about" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Our Services</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pet Care Guide</a></li>
+                        <li><a href="home.html#posts" class="hover:text-primary transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Help</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact</h4>
+                    <ul class="space-y-4 text-stone-400">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>123 Pet Lane, Animal City, AC 12345</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone mt-1 text-primary"></i>
+                            <span>(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope mt-1 text-primary"></i>
+                            <span>hello@Chihuahuapet.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-800 pt-8 text-center text-stone-500 text-sm">
+                <p>&copy; 2026 Chihuahuapet. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/product-details.js"></script>
+    <script src="../js/humbergermenue.js"></script>
+</body>
+
+</html>

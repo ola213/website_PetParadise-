@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Register - Chihuahuapet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513', // SaddleBrown
+                        secondary: '#D2B48C', // Tan
+                        accent: '#F5DEB3', // Wheat
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Mukta', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-stone-100 dark:bg-stone-900 text-stone-800 dark:text-stone-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <!-- Card Container -->
+    <div
+        class="bg-white dark:bg-stone-800 rounded-2xl shadow-2xl overflow-hidden w-full max-w-4xl flex flex-col md:flex-row min-h-[600px]">
+
+        <!-- Image Side -->
+        <div class="w-full md:w-1/2 relative hidden md:block">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1000&auto=format&fit=crop"
+                alt="Happy pets" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primary/40 mix-blend-multiply"></div>
+            <div
+                class="absolute bottom-0 left-0 p-8 text-white z-10 bg-gradient-to-t from-black/70 to-transparent w-full">
+                <a href="home.html" class="flex items-center gap-2 mb-2 group w-fit">
+                    <i class="fa-solid fa-paw text-3xl text-accent group-hover:scale-110 transition-transform"></i>
+                    <span class="text-2xl font-serif font-bold tracking-tight">Pet<span
+                            class="text-accent">Paradise</span></span>
+                </a>
+                <p class="text-stone-200">Join our community of pet lovers today.</p>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center relative">
+            <a href="home.html" class="absolute top-6 right-6 text-stone-400 hover:text-primary transition-colors">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </a>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="form login space-y-6">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-serif font-bold text-stone-900 dark:text-stone-50">Welcome Back</h2>
+                    <p class="text-stone-500 dark:text-stone-400">Please enter your details to sign in</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label for="loginUsername"
+                            class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Username or
+                            Email</label>
+                        <input type="text" id="loginUsername"
+                            class="w-full px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-600 bg-stone-50 dark:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="Enter your username" required />
+                    </div>
+
+                    <div>
+                        <label for="loginPassword"
+                            class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Password</label>
+                        <input type="password" id="loginPassword"
+                            class="w-full px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-600 bg-stone-50 dark:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="••••••••" required />
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" id="rememberMe"
+                            class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                        <span class="ml-2 text-sm text-stone-600 dark:text-stone-400">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-primary hover:text-amber-700 font-medium">Forgot Password?</a>
+                </div>
+
+                <div id="login-message" class="text-center text-sm font-medium min-h-[20px]"></div>
+
+                <button type="submit"
+                    class="w-full bg-stone-900 dark:bg-stone-700 text-white font-bold py-3 px-4 rounded-lg hover:bg-primary transition-colors shadow-lg transform active:scale-95 duration-200">
+                    Sign In
+                </button>
+
+                <p class="text-center text-stone-600 dark:text-stone-400 mt-6">
+                    Don't have an account?
+                    <span id="goRegister" class="text-primary font-bold cursor-pointer hover:underline">Sign Up</span>
+                </p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="form register space-y-6 hidden">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-serif font-bold text-stone-900 dark:text-stone-50">Create Account</h2>
+                    <p class="text-stone-500 dark:text-stone-400">Join us for exclusive pet offers</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label for="regName"
+                            class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Full Name</label>
+                        <input type="text" id="regName"
+                            class="w-full px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-600 bg-stone-50 dark:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="John Doe" required />
+                    </div>
+
+                    <div>
+                        <label for="regEmail"
+                            class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Email
+                            Address</label>
+                        <input type="email" id="regEmail"
+                            class="w-full px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-600 bg-stone-50 dark:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="john@example.com" required />
+                    </div>
+
+                    <div>
+                        <label for="regPassword"
+                            class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">Password</label>
+                        <input type="password" id="regPassword"
+                            class="w-full px-4 py-3 rounded-lg border border-stone-200 dark:border-stone-600 bg-stone-50 dark:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="Create a strong password" required />
+                    </div>
+                </div>
+
+                <div id="form-message" class="text-center text-sm font-medium min-h-[20px]"></div>
+
+                <button type="submit"
+                    class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-stone-800 transition-colors shadow-lg transform active:scale-95 duration-200">
+                    Sign Up
+                </button>
+
+                <p class="text-center text-stone-600 dark:text-stone-400 mt-6">
+                    Already have an account?
+                    <span id="goLogin" class="text-primary font-bold cursor-pointer hover:underline">Sign In</span>
+                </p>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+    <script>
+        // Inline script to handle Tailwind Dark Mode preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+</body>
+
+</html>
